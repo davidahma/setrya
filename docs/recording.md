@@ -51,6 +51,24 @@ For Python harnesses that decide how to enforce the result themselves, `from set
 
 The helpers return Setrya’s typed `Checkpoint`, `Publication`, `Receipt`, and `SearchResult`. The search callback receives a `Probe` with the configured question, route, caller, and depth. Map the actual response into a `SearchResult` and return receipts for the same `recorder.run_id`. [Evidence contracts](adapters.md#adapter-methods)
 
+## Keep a report when a native assertion fails
+
+Run this small offline example from the repository root:
+
+```sh
+python -m pytest -q -p setrya.pytest_plugin setrya/examples/recorded_search/failed_assertion.py
+```
+
+The test fails intentionally. The synthetic app returns the old refund
+passage even though the test expects the new one. The original assertion
+appears in pytest's output, followed by the path of the Setrya JSON report
+inside `tmp_path`. The example also prints a replay command for that report.
+Copy it from the failure's captured output. Replay reports **ERROR** and identifies the original assertion because the
+recorded test did not complete.
+You can still inspect the observations the test made before it stopped.
+
+See the [example test](../setrya/examples/recorded_search/failed_assertion.py).
+
 ## Run the two-revision example
 
 ```sh
