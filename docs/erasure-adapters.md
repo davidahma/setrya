@@ -17,7 +17,7 @@ Give Setrya access to a test database or index. Pick a second synthetic subject 
 
 Use a committed SQLite connection, or give the adapter a separate connection to the same file. Use a dedicated synchronous psycopg connection with `autocommit=True` or a pool configured that way. Its search path must resolve the application tables and the LangGraph schema used by the app. Run the store's normal migrations before discovery. The verifier needs visibility of the whole declared partition. The SQLite row adapter uses a base table in the main database. The pgvector and LangGraph PostgreSQL adapters require base tables on the primary with row-level security disabled and reject temporary tables, views and inherited or partitioned tables. An application that uses these layouts can supply an adapter that proves coverage across its physical stores. For Elasticsearch, select an identity with complete access to the concrete index, including refresh and point-in-time search. Lists of matching copies reflect the systems and subject fields you have actually connected.
 
-For example, to qualify the application’s SQLite rows in an integration test:
+For rows identified by a workspace and local ID pair instead of a single row ID, write a small composite-key adapter; see [the SQLite composite-key example](erasure-composite-key.md). To qualify the application’s SQLite rows in an integration test:
 
 ```python
 import secrets
