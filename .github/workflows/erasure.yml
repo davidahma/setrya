@@ -219,7 +219,7 @@ jobs:
       pull-requests: write
     steps:
       # The write-enabled job validates bounded evidence signals and never checks out PR code.
-      - uses: davidahma/setrya@9ae0d3ffbf78932bf3cc1d8fa8c1fe4d6593af76
+      - uses: davidahma/setrya@79dcf81143370519da26470bbc1b3ea5dbe39d27
         with:
           operation: comment
           token: ${{ github.token }}
